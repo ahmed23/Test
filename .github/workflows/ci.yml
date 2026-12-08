@@ -1,0 +1,14 @@
+name: Engineering tests
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd719b0d889e98b585e8611da3c6b531d8e6e5
+      - run: node --version
+      - run: node test.mjs
