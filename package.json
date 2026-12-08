@@ -1,0 +1,12 @@
+{
+  "name": "engineering-lab",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node test.mjs",
+    "demo": "node demo.mjs"
+  }
+}
