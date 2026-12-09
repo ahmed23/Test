@@ -13,3 +13,7 @@ Input → bounded parsing → best-effort redaction → known-token vocabulary �
 
 ## Safety and privacy
 Input remains in browser memory; no upload, persistent storage, external AI calls or remediation commands. Best-effort regex redaction is not a guarantee of anonymity; never paste real customer logs or secrets. Model accepts English log text. Arabic interface translates action templates, not arbitrary logs. This prototype was generated with AI assistance; individual applicant contributions require review and demonstration by the applicant. No employer code, data or endorsement used.
+
+## v2.0 — UAE Digital Resilience Lab
+
+Independent prototype for SMEs in car rental/invoicing, financial payments and digital commerce. Open `uae.html`. Median/MAD baselines fitted to 48 synthetic normal events per sector, adjustable threshold, deterministic duplicate and failure rules, explainable review queue, AED gross flagged value, CSV export and printable report. No real money, fraud verdicts, government affiliation or compliance certification. Arabic and English UI. 48 deliberately generated evaluation events, 12 true positives and 36 true negatives at default threshold (not a production benchmark). 13 authoring-time checks passed. Run `node --test engine.test.mjs uae-engine.test.mjs`. UAE strategy context: https://ai.gov.ae/strategy/ and https://u.ae/en/about-the-uae/strategies-initiatives-and-awards/strategies-plans-and-visions/finance-and-economy/digital-economy-strategy . AI-assisted project; applicant's own contribution must be documented separately.

@@ -1,0 +1,12 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {sectors,fit,baseline,dataset,inspect,metrics,median,exposure} from './uae-engine.mjs';
+const rows=Object.keys(sectors).flatMap(k=>inspect(dataset(k),fit(baseline(k))));
+test('three sectors',()=>assert.equal(Object.keys(sectors).length,3));
+test('48 baseline rows each',()=>assert.ok(Object.keys(sectors).every(k=>baseline(k).length===48)));
+test('48 held-out synthetic events',()=>assert.equal(rows.length,48));
+test('default synthetic evaluation',()=>assert.deepEqual(metrics(rows),{tp:12,fp:0,fn:0,tn:36,precision:1,recall:1}));
+for(const [i,r] of [[15,'duplicate'],[14,'failure'],[12,'amount'],[13,'latency']])test(r,()=>assert.ok(rows[i].reasons.includes(r)));
+test('even median',()=>assert.equal(median([1,4,2,3]),2.5));
+test('empty events',()=>assert.deepEqual(inspect([],fit(baseline('rental'))),[]));
+test('invalid input',()=>assert.throws(()=>inspect([{id:'x',amount:NaN,latency:1,status:'ok'}],fit(baseline('rental')))));
+test('invalid threshold',()=>assert.throws(()=>inspect([],fit(baseline('rental')),0)));
+test('gross flagged value',()=>assert.equal(exposure(rows),rows.filter(x=>x.flagged).reduce((s,r)=>s+r.amount,0)));
