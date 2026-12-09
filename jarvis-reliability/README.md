@@ -21,3 +21,7 @@ Independent prototype for SMEs in car rental/invoicing, financial payments and d
 ## v3.0 — Bilingual service portal
 
 New service landing page, separate incident and business tools, clear navigation, in-page service steps, Arabic RTL with stored language choice, text resizing, keyboard focus, skip links, report print and flagged-event filtering. Inspired by public UAE Design System guidance (https://designsystem.gov.ae/guidelines); custom independent design, not an official government service, not a certified WCAG audit. Existing model engines and test suites retained. No paid services or customer records required.
+
+## v4.0 — Clearer service experience
+
+Premium independent teal/gold visual identity, model-backed interactive sample preview with sector deep link, task-first service cards, concise service headings, progressive disclosure of model details and advanced settings, default flagged-item review, bilingual layout and accessible navigation. The underlying models and test fixtures are unchanged. Static UI checks do not replace browser, assistive-technology or usability testing.
