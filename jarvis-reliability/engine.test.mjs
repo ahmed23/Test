@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {analyze,model,scenarios,redact,evaluate} from './engine.mjs';
+test('all six demo categories',()=>{for(const [k,v] of Object.entries(scenarios))assert.equal(analyze(v,model).label,k)});
+test('unknown abstains',()=>assert.equal(analyze('xyz qqq blorp',model).label,'unknown'));
+test('empty logs',()=>assert.equal(analyze('',model).lines,0));
+test('redacts email, IP, secret and bearer',()=>assert.equal(redact('a@b.com 192.168.1.1 password=abc Bearer token123'),'[EMAIL] [IP] password=[REDACTED] Bearer [REDACTED]'));
+test('p95 nearest rank',()=>assert.equal(analyze('INFO latency=10ms\nINFO latency=100ms',model).p95,100));
+test('critical severity',()=>assert.equal(analyze('CRITICAL heap out of memory',model).severity,'critical'));
+test('holdout synthetic score',()=>assert.ok(evaluate(model).correct>=10));
+test('determinism',()=>assert.deepEqual(evaluate(model),evaluate(model)));
+test('rejects oversized inputs',()=>assert.throws(()=>analyze('x'.repeat(60001),model)));
